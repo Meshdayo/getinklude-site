@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inklude: guest messaging for hotels. Coming soon</title>
+<meta name="description" content="Inklude brings email, WhatsApp and LINE into one shared inbox for hotel teams, with replies drafted from knowledge you approve. Coming soon.">
+<meta name="theme-color" content="#f3f7f9">
+<meta property="og:title" content="Inklude: guest messaging for hotels">
+<meta property="og:description" content="One inbox for every guest message. Coming soon.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getinklude.com/">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="preload" href="assets/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("assets/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+  }
+  :root {
+    --bg: #f3f7f9;
+    --surface: #ffffff;
+    --ink: #15242c;
+    --muted: #55656e;
+    --faint: #8a979f;
+    --line: rgba(21, 36, 44, 0.09);
+    --accent: #0f7a9c;
+    --accent-ink: #0a5d78;
+    --accent-soft: #e3f2f7;
+    --ok: #2f7d57;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font: 16px/1.55 "Plus Jakarta Sans", system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 968px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 28px 0 0; }
+  header img { display: block; height: 30px; width: auto; }
+
+  .hero { text-align: center; padding-top: 72px; padding-bottom: 56px; }
+  .status {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line);
+    font-size: 13px; color: var(--muted);
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  h1 {
+    margin: 24px auto 0; max-width: 14ch;
+    font-size: clamp(40px, 7vw, 68px); line-height: 1.04;
+    letter-spacing: -0.035em; font-weight: 600; text-wrap: balance;
+  }
+  .lead {
+    margin: 22px auto 0; max-width: 54ch;
+    font-size: clamp(17px, 2.2vw, 19px); color: var(--muted); text-wrap: pretty;
+  }
+  .cta { margin-top: 32px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 24px; border-radius: 12px;
+    background: var(--accent); color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 15px;
+    transition: background .15s ease, transform .15s ease;
+  }
+  .btn:hover { background: var(--accent-ink); }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid rgba(15,122,156,.4); outline-offset: 3px; }
+  .note { font-size: 13px; color: var(--faint); }
+
+  /* Product preview: the one rich thing on the page, everything else stays quiet */
+  .preview { margin: 0 auto; max-width: 920px; }
+  .window {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(21,36,44,.04), 0 24px 60px -24px rgba(21,36,44,.22);
+    overflow: hidden; text-align: left;
+  }
+  .bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: #dfe6ea; }
+  .bar span { margin-left: 10px; font-size: 12px; color: var(--faint); }
+  .app { display: grid; grid-template-columns: 300px 1fr; min-height: 340px; }
+  .list { border-right: 1px solid var(--line); padding: 8px; background: #fafcfd; }
+  .row { padding: 12px; border-radius: 10px; }
+  .row.on { background: var(--accent-soft); }
+  .row .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .row b { font-size: 14px; font-weight: 600; }
+  .row small { font-size: 12px; color: var(--faint); }
+  .row p { margin: 2px 0 0; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #eef2f4; color: var(--muted); }
+  .thread { padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .who { font-size: 12px; color: var(--faint); }
+  .msg {
+    align-self: flex-start; max-width: 80%;
+    background: #f0f4f6; border-radius: 14px 14px 14px 4px; padding: 11px 14px; font-size: 14px;
+  }
+  .draft {
+    margin-top: auto; border: 1px solid rgba(15,122,156,.28); border-left: 3px solid var(--accent);
+    border-radius: 12px; padding: 14px 16px; background: #fbfeff;
+  }
+  .draft .label { font-size: 12px; font-weight: 600; color: var(--accent-ink); margin-bottom: 6px; }
+  .draft p { margin: 0; font-size: 14px; }
+  .draft .acts { margin-top: 12px; display: flex; gap: 8px; }
+  .chip { font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--muted); }
+  .chip.go { background: var(--accent); border-color: var(--accent); color: #fff; }
+  figcaption { margin-top: 14px; text-align: center; font-size: 12px; color: var(--faint); }
+
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding-top: 72px; padding-bottom: 24px; }
+  .points h2 { margin: 0 0 6px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .points p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  footer { margin-top: 56px; padding: 24px 0 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--faint); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  @media (max-width: 760px) {
+    .hero { padding-top: 48px; padding-bottom: 40px; }
+    .app { grid-template-columns: 1fr; min-height: 0; }
+    .list { display: none; }
+    .thread { padding: 18px 16px; }
+    .msg { max-width: 92%; }
+    .points { grid-template-columns: 1fr; gap: 28px; padding-top: 48px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { opacity: 0; transform: translateY(10px); animation: rise .6s cubic-bezier(.2,.7,.2,1) forwards; }
+    .rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .16s; } .rise.d3 { animation-delay: .26s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap"><img src="assets/logo.png" alt="Inklude" width="86" height="30"></div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="status rise"><span class="dot" aria-hidden="true"></span>Private pilot with hotels in Japan</div>
+    <h1 class="rise d1">One inbox for every guest message</h1>
+    <p class="lead rise d1">Inklude brings email, WhatsApp and LINE into a single shared inbox for hotel teams, with replies drafted from knowledge you approve.</p>
+    <div class="cta rise d2">
+      <a class="btn" href="mailto:support@getinklude.com?subject=Early%20access%20to%20Inklude">Request early access</a>
+      <span class="note">Coming soon. We are opening to more hotels in stages.</span>
+    </div>
+  </section>
+
+  <section class="wrap rise d3" aria-label="Product preview">
+    <figure class="preview" style="margin:0 auto">
+      <div class="window" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><span>Inbox</span></div>
+        <div class="app">
+          <div class="list">
+            <div class="row on"><div class="top"><b>Sofia M.</b><span class="tag">WhatsApp</span></div><p>Is late check-in possible? We land at 23:40</p></div>
+            <div class="row"><div class="top"><b>Kenji T.</b><span class="tag">LINE</span></div><p>Can we add breakfast for tomorrow?</p></div>
+            <div class="row"><div class="top"><b>Anna L.</b><span class="tag">Email</span></div><p>Do you have a quiet room on a high floor?</p></div>
+          </div>
+          <div class="thread">
+            <div class="who">Sofia M. · arriving tomorrow</div>
+            <div class="msg">Hi! Is late check-in possible? Our flight lands at 23:40.</div>
+            <div class="draft">
+              <div class="label">Draft reply · from your approved hotel information</div>
+              <p>Yes, our front desk is open around the clock, so a late arrival is no problem. We will have your room ready.</p>
+              <div class="acts"><span class="chip">Edit</span><span class="chip go">Send</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Illustration of the Inklude inbox. Guest names are made up.</figcaption>
+    </figure>
+  </section>
+
+  <section class="points wrap">
+    <div><h2>One shared inbox</h2><p>Email, WhatsApp, LINE and more arrive in one place, so nothing is answered twice or missed.</p></div>
+    <div><h2>Drafts you stay in charge of</h2><p>The AI writes from information your team approved. Staff check and send every reply.</p></div>
+    <div><h2>English and Japanese</h2><p>Guests write in their own language, and your team can answer in theirs.</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Inklude</span>
+    <a href="mailto:support@getinklude.com">support@getinklude.com</a>
+  </div>
+</footer>
+</body>
+</html>
