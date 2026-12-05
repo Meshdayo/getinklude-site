@@ -13,15 +13,15 @@
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="preload" href="assets/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face {
-    font-family: "Plus Jakarta Sans";
-    src: url("assets/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
-    font-weight: 200 800;
-    font-display: swap;
-  }
+  @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
   :root {
-    --ink: #101b22;
-    --muted: #5d6b74;
+    --ink: #0a2631;
+    --canvas: #e3e9ee;
+    --fill: #eef2f5;
+    --shadow: 0 1px 2px rgb(17 22 29 / .04), 0 8px 24px -12px rgb(17 22 29 / .12);
+    --grad: linear-gradient(180deg, #0f7a9c, #0d4b61);
+    --grad-h: linear-gradient(180deg, #1ea3cf, #0c617d);
+    --muted: #5b6b73;
     --faint: #8c98a0;
     --line: rgba(16, 27, 34, 0.1);
     --accent: #0f7a9c;
@@ -32,27 +32,32 @@
     margin: 0;
     font: 16px/1.55 "Plus Jakarta Sans", system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
     color: var(--ink);
-    background: #fff;
+    background: var(--canvas);
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-  .page { min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; }
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(227,233,238,.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .top-in { height: 72px; max-width: 1376px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; }
+  .top img { height: 32px; width: auto; display: block; }
+  .pillbtn { display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 999px; background: var(--grad); color: #f2fafd; font-size: 14px; font-weight: 500; text-decoration: none; transition: transform .15s; }
+  .pillbtn:hover { background-image: var(--grad-h); }
+  .pillbtn:active { transform: scale(.97); }
+  .page { min-height: calc(100svh - 72px); display: grid; grid-template-columns: 1fr 1fr; }
 
   /* Left: the story */
-  .story { display: flex; flex-direction: column; padding: 32px clamp(28px, 6vw, 88px); }
-  .story img { height: 28px; width: auto; align-self: flex-start; }
+  .story { display: flex; flex-direction: column; padding: 24px clamp(28px, 6vw, 88px) 32px; }
   .story-body { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 520px; padding: 56px 0; }
   .pill {
     align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
-    padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 12px; border: 0; background: #fff; box-shadow: var(--shadow); border-radius: 999px;
     font-size: 13px; color: var(--muted);
   }
   .pill i { width: 6px; height: 6px; border-radius: 50%; background: #2f9e6b; }
   h1 {
-    margin: 22px 0 0; font-size: clamp(38px, 4.6vw, 58px); line-height: 1.05;
-    letter-spacing: -0.04em; font-weight: 600; text-wrap: balance;
+    margin: 22px 0 0; font-size: clamp(2.5rem, 4.6vw, 3.75rem); line-height: 1.06;
+    letter-spacing: -0.035em; font-weight: 600; text-wrap: balance;
   }
   .lead { margin: 22px 0 0; font-size: 17px; line-height: 1.65; color: var(--muted); text-wrap: pretty; }
   .meta { margin: 28px 0 0; font-size: 14px; color: var(--faint); }
@@ -61,52 +66,73 @@
   .story footer a:hover { color: var(--ink); }
 
   /* Right: soft colour field with the sign-up card */
-  .field {
-    position: relative; display: grid; place-items: center; padding: 48px 28px; overflow: hidden;
-    background: #f6f9fb;
+  .field { position: relative; display: grid; place-items: center; padding: 16px 32px 32px 0; }
+  .card { position: relative; width: 100%; max-width: 480px; background: #fff; border: 0; border-radius: 20px; padding: 32px; box-shadow: var(--shadow); }
+  .card h2 { margin: 0; font-size: 22px; letter-spacing: -0.03em; font-weight: 600; }
+  .card .sub { margin: 8px 0 0; font-size: 14.5px; color: var(--muted); }
+
+  form { margin: 0; display: grid; gap: 16px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .f { display: grid; gap: 6px; min-width: 0; }
+  .f > label, .f > legend { font-size: 13px; font-weight: 500; color: var(--ink); padding: 0; }
+  .f > label span, .f > legend span { color: var(--faint); font-weight: 400; }
+  fieldset.f { border: 0; margin: 0; padding: 0; }
+  input[type=text], input[type=email], select, textarea {
+    width: 100%; font: inherit; font-size: 15px; color: var(--ink);
+    background-color: var(--fill); border: 1px solid transparent; border-radius: 9999px;
+    padding: 0 16px; height: 44px; transition: border-color .15s, background-color .15s;
   }
-  .field::before {
-    content: ""; position: absolute; inset: -20%;
-    background:
-      radial-gradient(38% 34% at 82% 12%, #fff1c9 0%, transparent 70%),
-      radial-gradient(40% 36% at 14% 30%, #ffd9e0 0%, transparent 70%),
-      radial-gradient(42% 40% at 88% 88%, #b8e7f7 0%, transparent 70%),
-      radial-gradient(36% 34% at 30% 92%, #c9f0e4 0%, transparent 70%);
-    filter: blur(28px);
+  textarea { height: auto; min-height: 92px; padding: 12px 16px; border-radius: 20px; resize: vertical; line-height: 1.5; }
+  select { appearance: none; -webkit-appearance: none; padding-right: 40px;
+    background: var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none'%3E%3Cpath d='M4 6.5l4 4 4-4' stroke='%235b6b73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center; }
+  input::placeholder, textarea::placeholder { color: #a3adb4; }
+    input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--accent); background-color: #fff; }
+  [aria-invalid=true] { border-color: #c2412d !important; }
+  .err { font-size: 12.5px; color: #b13a28; min-height: 0; }
+  .err:empty { display: none; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { position: relative; cursor: pointer; }
+  .chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chips span {
+    display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid transparent; background: var(--fill); font-size: 14px; color: var(--muted);
+    transition: all .15s;
   }
-  .card {
-    position: relative; width: 100%; max-width: 400px;
-    background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 20px; padding: 32px;
-    box-shadow: 0 1px 2px rgba(16,27,34,.04), 0 24px 56px -20px rgba(16,27,34,.2);
-  }
-  .card h2 { margin: 0; font-size: 20px; letter-spacing: -0.02em; font-weight: 600; }
-  .card p { margin: 8px 0 0; font-size: 14.5px; color: var(--muted); }
-  .ask { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; font-size: 14px; color: var(--ink); }
-  .ask li { display: flex; align-items: center; gap: 10px; }
-  .ask svg { flex: none; color: var(--accent); }
+  .chips label:hover span { color: var(--ink); }
+  .chips input:checked + span { background: var(--grad); color: #f2fafd; }
+  .chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
   .btn {
-    margin-top: 26px; width: 100%; height: 48px;
+    margin-top: 6px; width: 100%; height: 44px; border: 0; cursor: pointer; font-family: inherit;
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    border-radius: 12px; text-decoration: none; color: #fff; font-weight: 600; font-size: 15px;
-    background: linear-gradient(180deg, #25333c 0%, #101b22 100%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 1px 2px rgba(16,27,34,.3), 0 8px 16px -8px rgba(16,27,34,.5);
-    transition: transform .18s ease, box-shadow .18s ease;
+    border-radius: 9999px; color: #f2fafd; font-weight: 500; font-size: 14px; background-image: var(--grad);
+    transition: transform .15s, opacity .18s;
   }
-  .btn svg { transition: transform .18s ease; }
-  .btn:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 4px rgba(16,27,34,.3), 0 12px 20px -8px rgba(16,27,34,.55); }
-  .btn:hover svg { transform: translateX(3px); }
-  .btn:active { transform: translateY(1px); }
-  .fine { margin-top: 14px; text-align: center; font-size: 12.5px; color: var(--faint); }
+  .btn:hover { background-image: var(--grad-h); }
+  .btn:active { transform: scale(.97); }
+  .btn[disabled] { opacity: .65; cursor: progress; }
+  .fine { margin: 14px 0 0; text-align: center; font-size: 12.5px; color: var(--faint); }
+  .form-err { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fdf1ee; color: #8f2f20; font-size: 13.5px; }
+  .form-err[hidden] { display: none; }
+
+  .done { text-align: center; padding: 12px 0 4px; }
+  .done[hidden], form[hidden] { display: none; }
+  .tick { width: 48px; height: 48px; margin: 0 auto 16px; border-radius: 50%; background: #e5f5ee; color: #1f7a52; display: grid; place-items: center; }
+  .done h2 { margin: 0; }
+  .done p { margin: 8px 0 0; font-size: 14.5px; color: var(--muted); }
 
   @media (max-width: 860px) {
     .page { grid-template-columns: 1fr; }
-    .story { padding: 24px 24px 8px; }
+    .story { padding: 16px 24px 8px; }
     .story-body { padding: 40px 0 36px; }
     .story footer { display: none; }
-    .field { padding: 40px 20px 56px; }
-    .card { padding: 26px; }
+    .field { padding: 8px 16px 40px; }
+    .top-in { padding: 0 20px; }
+    .card { padding: 24px; }
+    .row { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .in { opacity: 0; transform: translateY(8px); animation: in .6s cubic-bezier(.2,.7,.2,1) forwards; }
@@ -116,9 +142,12 @@
 </style>
 </head>
 <body>
+<header class="top"><div class="top-in">
+  <a href="/" aria-label="Inklude"><img src="assets/logo.png" alt="Inklude" width="92" height="32"></a>
+  <a class="pillbtn" href="#ea">Request early access</a>
+</div></header>
 <div class="page">
   <section class="story">
-    <img src="assets/logo.png" alt="Inklude" width="81" height="28">
     <div class="story-body">
       <span class="pill in"><i aria-hidden="true"></i>Private pilot with hotels in Japan</span>
       <h1 class="in d1">One inbox for every guest message</h1>
@@ -131,22 +160,92 @@
     </footer>
   </section>
 
-  <section class="field" aria-label="Request early access">
+  <section class="field" id="field" aria-label="Request early access">
     <div class="card in d2">
-      <h2>Request early access</h2>
-      <p>We are opening Inklude to more hotels in stages. Tell us about your property and we will be in touch.</p>
-      <ul class="ask">
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Your hotel and contact details</li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Size of the property</li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>The channels your guests use</li>
-      </ul>
-      <a class="btn" href="https://forms.cloud.microsoft/r/rpP52FpwKc" target="_blank" rel="noopener">
-        Request early access
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <p class="fine">Takes about a minute. We reply by email.</p>
+      <form id="ea" novalidate>
+        <div class="head">
+          <h2>Request early access</h2>
+          <p class="sub">We are opening Inklude to more hotels in stages. Tell us about your property and we will be in touch.</p>
+        </div>
+        <div class="row">
+          <div class="f"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required><div class="err" id="e-name"></div></div>
+          <div class="f"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@hotel.com" required><div class="err" id="e-email"></div></div>
+        </div>
+        <div class="row">
+          <div class="f"><label for="hotel">Hotel name</label><input id="hotel" name="hotel" type="text" autocomplete="organization" required><div class="err" id="e-hotel"></div></div>
+          <div class="f"><label for="rooms">Number of rooms</label>
+            <select id="rooms" name="rooms" required>
+              <option value="" disabled selected>Select</option>
+              <option>Under 20</option><option>20 to 50</option><option>51 to 100</option><option>101 to 250</option><option>Over 250</option>
+            </select><div class="err" id="e-rooms"></div></div>
+        </div>
+        <fieldset class="f"><legend>Where do guests message you? <span>Choose any</span></legend>
+          <div class="chips">
+            <label><input type="checkbox" name="channels" value="Email"><span>Email</span></label>
+            <label><input type="checkbox" name="channels" value="WhatsApp"><span>WhatsApp</span></label>
+            <label><input type="checkbox" name="channels" value="LINE"><span>LINE</span></label>
+            <label><input type="checkbox" name="channels" value="Booking sites"><span>Booking sites</span></label>
+            <label><input type="checkbox" name="channels" value="Phone"><span>Phone</span></label>
+          </div>
+        </fieldset>
+        <div class="f"><label for="notes">Anything we should know <span>Optional</span></label><textarea id="notes" name="notes" maxlength="1000" placeholder="Your current tools, languages, what hurts most today"></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="form-err" id="form-err" role="alert" hidden></p>
+        <button class="btn" type="submit" id="go"><span id="go-t">Request early access</span>
+        </button>
+        <p class="fine" style="margin:0">Takes about a minute. We reply by email.</p>
+      </form>
+      <div class="done" id="done" hidden role="status">
+        <div class="tick"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h2>Thank you, we have your request</h2>
+        <p>We will reply to <strong id="done-email"></strong> once we can open a place for your hotel.</p>
+      </div>
     </div>
   </section>
 </div>
+<script>
+(function () {
+  // Where requests are sent: the Inklude app, which files them under Admin > Demo requests.
+  // Set to e.g. "https://app.getinklude.com/api/early-access" once the app has a public address.
+  var ENDPOINT = "";
+  var f = document.getElementById("ea");
+  var $ = function (id) { return document.getElementById(id); };
+  var re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function fail(id, msg) { var el = $(id); el.setAttribute("aria-invalid", "true"); $("e-" + id).textContent = msg; }
+  function clear() {
+    ["name","email","hotel","rooms"].forEach(function (id) { $(id).removeAttribute("aria-invalid"); $("e-" + id).textContent = ""; });
+    $("form-err").hidden = true;
+  }
+  f.addEventListener("input", function (e) { if (e.target.id && $("e-" + e.target.id)) { e.target.removeAttribute("aria-invalid"); $("e-" + e.target.id).textContent = ""; } });
+  f.addEventListener("submit", function (e) {
+    e.preventDefault(); clear();
+    var d = new FormData(f), bad = null;
+    function need(id, msg, ok) { if (!ok) { fail(id, msg); bad = bad || id; } }
+    need("name", "Please enter your name", d.get("name").trim().length > 1);
+    need("email", "Please enter a valid email", re.test(d.get("email").trim()));
+    need("hotel", "Please enter your hotel name", d.get("hotel").trim().length > 1);
+    need("rooms", "Please choose a size", !!d.get("rooms"));
+    if (bad) { $(bad).focus(); return; }
+    if (d.get("website")) { show(); return; } // bots fill the hidden field; pretend it worked
+    var body = {
+      name: d.get("name").trim(), email: d.get("email").trim(), hotel: d.get("hotel").trim(),
+      rooms: d.get("rooms"), channels: d.getAll("channels"), notes: d.get("notes").trim(), website: d.get("website"),
+      submittedAt: new Date().toISOString()
+    };
+    var btn = $("go"); btn.disabled = true; $("go-t").textContent = "Sending";
+    if (!ENDPOINT) { // not connected yet: never claim success
+      btn.disabled = false; $("go-t").textContent = "Request early access";
+      var m = $("form-err"); m.textContent = "Requests are not open yet. Please email support@getinklude.com."; m.hidden = false; return;
+    }
+    fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) })
+      .then(show)
+      .catch(function () {
+        btn.disabled = false; $("go-t").textContent = "Request early access";
+        var m = $("form-err"); m.textContent = "That did not go through. Please try again, or email support@getinklude.com."; m.hidden = false;
+      });
+    function show() { $("done-email").textContent = d.get("email").trim() || "your email"; f.hidden = true; $("done").hidden = false; }
+  });
+})();
+</script>
 </body>
 </html>
